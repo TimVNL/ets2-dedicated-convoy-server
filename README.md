@@ -1,11 +1,10 @@
-# ETS2/ATS Convoy Multiplayer Dedicated Server
-This docker container provides the new (as of Dec 2022) dedicated server for ETS2/ATS in a simple and complete package.  
+# ETS2 Convoy Multiplayer Dedicated Server
+This docker container provides the new (as of Dec 2022) dedicated server for ETS2 in a simple and complete package.  
 Easy to configure and use!
 
 # Contents
  - [Running](#running)
    - [ETS2](#ets2)
-   - [ATS](#ats)
  - [Environment Variables](#environment-variables)
  - [Custom Mods](#custom-mods)
  - [Increase Max Player Limit above 8 Players](#increase-max-player-limit-above-8-players)
@@ -27,20 +26,6 @@ docker run -d \
 --restart unless-stopped \
 -e "ETS_SERVER_NAME=My Server" \
 lshallo/ets2-convoy-server
-```
-This minimal example will start the server with default settings and a custom name defined.  
-
-To use your own config see [Mods](#custom-mods)
-
----
-### ATS
-```bash
-docker run -d \
---name "ats-server" \
---network host \
---restart unless-stopped \
--e "ATS_SERVER_NAME=My Server" \
-lshallo/ats-convoy-server
 ```
 This minimal example will start the server with default settings and a custom name defined.  
 
@@ -89,10 +74,9 @@ Stop the server with `docker compose stop` and remove it with `docker compose do
 | ETS_SERVER_SHOW_SERVER | true | Show server in public server list? | true |
 | ETS_SERVER_MODERATORS | 208370238402, 2384723894723, 283947923 | List of steam IDs to turn moderatos on join. Moderators can alter the server time. See [Server README](ETS_SERVER_README.md#8-session-moderators) | "" |
 | ETS_SERVER_CONFIG_FILE_PATH | /home/user/ets/server_config.sii | Path to server config file. | /home/steam/.local/share/Euro Truck Simulator 2/server_config.sii |
-| ETS_SERVER_BRANCH | temporary_1_47 | Server branch. Allows downgrading to an older version. At SteamDB you'll find available branches for both [ETS2](https://steamdb.info/app/1948160/depots) and [ATS](https://steamdb.info/app/2239530/depots). To return back to the latest public release, use "public" | "" |
+| ETS_SERVER_BRANCH | temporary_1_47 | Server branch. Allows downgrading to an older version. At SteamDB you'll find available branches for [ETS2](https://steamdb.info/app/1948160/depots). To return back to the latest public release, use "public" | "" |
 
 *Notes*:
-- Variables are also supported with ATS_ prefix instead of ETS_
 - Some are marked with question marks. I'm not sure what the parameters are doing. If you have any clue, please open an [issue](https://github.com/LsHallo/ets2-dedicated-convoy-server/issues) or [pull request](https://github.com/LsHallo/ets2-dedicated-convoy-server/pulls).
 
 
@@ -159,7 +143,7 @@ Please don't create issues about it unless it prevents the server from starting 
 
 
 ## Login Error 15
-Login error 15 indicates that the token is for the wrong game. Please check that you have not used your ETS token for ATS or similar.  
+Login error 15 indicates that the token is for the wrong game. Please check that the token was generated for ETS2.  
 
 See [ETS_SERVER_README.md](ETS_SERVER_README.md#7-server-logon-token) to genrate a new token.
 
